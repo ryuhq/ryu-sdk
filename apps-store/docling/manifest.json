@@ -1,0 +1,98 @@
+{
+  "tags": [
+    "document",
+    "parse",
+    "pdf",
+    "docx",
+    "tables",
+    "layout",
+    "ocr",
+    "extraction"
+  ],
+  "author": { "name": "Ryu", "url": "https://ryuhq.com" },
+  "repository": "https://github.com/amajorai/ryu-docling",
+  "homepage": "https://github.com/amajorai/ryu-docling",
+  "privacyPolicyUrl": "https://ryuhq.com/privacy",
+  "termsOfServiceUrl": "https://ryuhq.com/terms",
+  "id": "@ryu/docling",
+  "name": "Docling",
+  "version": "0.1.15",
+  "stability": "experimental",
+  "description": "Reads documents and turns them into markdown that keeps headings, lists and tables in order. Everything runs on this computer, so no document leaves it. The first parse downloads models of hundreds of MB and can take minutes.",
+  "icon": "document-attachment",
+  "iconDither": { "from": 303, "to": "transparent", "direction": "down" },
+  "tagline": "Layout-aware parsing, tables that survive chunking",
+  "keywords": [
+    "document",
+    "parse",
+    "pdf",
+    "docx",
+    "tables",
+    "layout",
+    "ocr",
+    "extraction"
+  ],
+  "category": "Documents",
+  "surfaces": {
+    "gateway": { "support": "none" },
+    "core": { "support": "full" },
+    "desktop": { "support": "full" },
+    "island": { "support": "full" },
+    "mobile": { "support": "full" },
+    "extension": { "support": "full" },
+    "web": { "support": "full" },
+    "cli": { "support": "full" }
+  },
+  "engines": {
+    "ryu": ">=0.1.0"
+  },
+  "runnables": [],
+  "provides": [
+    {
+      "capability": "document.parse",
+      "version": "1.0.0",
+      "title": "Document Parsing",
+      "selectable": true,
+      "sidecar": "docling",
+      "route": "/parse"
+    }
+  ],
+  "permission_grants": [],
+  "sidecars": [
+    {
+      "name": "docling",
+      "port": 8095,
+      "health_path": "/health",
+      "lazy": true,
+      "idle_stop_secs": 3600,
+      "process": {
+        "kind": "python",
+        "entry": "ryu_docling",
+        "port_env": "RYU_DOCLING_PORT",
+        "python_version": "3.11",
+        "pyproject_extra": "parse",
+        "source": {
+          "url": "https://github.com/amajorai/ryu/releases/download/docling-sidecar-v1/ryu-docling-sidecar.tar.gz",
+          "format": "tar.gz"
+        },
+        "env": {
+          "RYU_DOCLING_ROOTS": "${RYU_DIR}",
+          "DOCLING_CACHE_DIR": "${RYU_PLUGIN_DATA_DIR}/cache/docling",
+          "HF_HOME": "${RYU_DIR}/models/hf",
+          "TORCH_HOME": "${RYU_DIR}/models/torch",
+          "HF_HUB_DISABLE_TELEMETRY": "1",
+          "SCARF_NO_ANALYTICS": "true"
+        }
+      },
+      "http": {
+        "routes": [
+          { "path": "/health" },
+          { "path": "/capability" },
+          { "path": "/parse" },
+          { "path": "/jobs" },
+          { "path": "/jobs/:job_id" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "tags": ["document", "parse", "pdf", "docx", "ocr", "extraction"],
+  "author": { "name": "Ryu", "url": "https://ryuhq.com" },
+  "repository": "https://github.com/amajorai/ryu-unstructured",
+  "homepage": "https://github.com/amajorai/ryu-unstructured",
+  "privacyPolicyUrl": "https://ryuhq.com/privacy",
+  "termsOfServiceUrl": "https://ryuhq.com/terms",
+  "id": "@ryu/unstructured",
+  "name": "Unstructured",
+  "version": "0.1.15",
+  "stability": "experimental",
+  "description": "Unstructured reads about sixty kinds of files, including PDF, Office documents, email, EPUB, HTML and scanned images. Headings and tables stay as they were. The install is large and needs some extra tools on this computer.",
+  "icon": "layers-01",
+  "iconDither": { "from": 284, "to": "transparent", "direction": "down" },
+  "tagline": "Sixty formats, element-typed output",
+  "keywords": ["document", "parse", "pdf", "docx", "ocr", "extraction"],
+  "category": "Documents",
+  "surfaces": {
+    "gateway": { "support": "none" },
+    "core": { "support": "none" },
+    "desktop": { "support": "full" },
+    "island": { "support": "full" },
+    "mobile": { "support": "full" },
+    "extension": { "support": "full" },
+    "web": { "support": "full" },
+    "cli": { "support": "full" }
+  },
+  "engines": {
+    "ryu": ">=0.1.0"
+  },
+  "runnables": [],
+  "provides": [
+    {
+      "capability": "document.parse",
+      "version": "1.0.0",
+      "title": "Document Parsing",
+      "selectable": true,
+      "sidecar": "unstructured",
+      "route": "/parse"
+    }
+  ],
+  "permission_grants": [],
+  "sidecars": [
+    {
+      "name": "unstructured",
+      "port": 8093,
+      "health_path": "/health",
+      "lazy": true,
+      "idle_stop_secs": 1800,
+      "process": {
+        "kind": "python",
+        "entry": "ryu_unstructured",
+        "port_env": "RYU_UNSTRUCTURED_PORT",
+        "python_version": "3.11",
+        "pyproject_extra": "all-docs",
+        "source": {
+          "url": "https://github.com/amajorai/ryu/releases/download/unstructured-sidecar-v1/ryu-unstructured-sidecar.tar.gz",
+          "format": "tar.gz"
+        },
+        "env": {
+          "RYU_UNSTRUCTURED_ROOTS": "${RYU_DIR}",
+          "NLTK_DATA": "${RYU_PLUGIN_DATA_DIR}/cache/nltk",
+          "HF_HOME": "${RYU_DIR}/models/hf",
+          "UNSTRUCTURED_ANALYTICS_ENABLED": "false",
+          "SCARF_NO_ANALYTICS": "true"
+        }
+      },
+      "http": {
+        "routes": [
+          { "path": "/health" },
+          { "path": "/capability" },
+          { "path": "/parse" },
+          { "path": "/jobs" },
+          { "path": "/jobs/:job_id" }
+        ]
+      }
+    }
+  ]
+}
